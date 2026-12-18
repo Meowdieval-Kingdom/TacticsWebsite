@@ -281,6 +281,12 @@ ul {
   border-radius: 2px;
 }
 
+/* The skip-link target collects script focus but is a whole-page
+   landmark, not a control: no outline box around the entire page. */
+#main:focus {
+  outline: none;
+}
+
 .site-header :focus-visible {
   outline-color: var(--navy-700);
 }

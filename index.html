@@ -25,7 +25,7 @@
   <link rel="preload" as="image" href="assets/images/hero-splash.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/pirata-one-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=24">
+  <link rel="stylesheet" href="css/styles.css?v=25">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -87,7 +87,7 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- Hero -->
     <section class="hero" id="top">
       <img class="hero__art" src="assets/images/hero-splash.webp" width="1920" height="1080" fetchpriority="high" draggable="false"
@@ -211,8 +211,9 @@
     </section>
 
     <!-- Look & Feel / Ragdoll -->
-    <section class="section section--paper" id="lookfeel" aria-label="Look and feel">
+    <section class="section section--paper" id="lookfeel" aria-labelledby="lookfeel-title">
       <div class="paper animate-on-scroll" data-anim="slide-up">
+        <h2 class="sr-only" id="lookfeel-title">Look and feel</h2>
         <div class="lookfeel__shots">
           <figure class="lookfeel__shot-main animate-on-scroll" data-anim="slide-left">
             <img src="assets/images/screenshot-battle-v3.jpg" width="1280" height="800" loading="lazy"
@@ -254,11 +255,10 @@
         </div>
 
         <figure class="features__clip animate-on-scroll" data-anim="slide-up">
-          <video class="loop-video" width="854" height="534" muted loop playsinline preload="metadata" poster="assets/videos/formation-placement-poster.jpg" role="img"
-            aria-label="Looping gameplay clip: cats are dragged around the shop grid, on and off the glowing cell of a wandering cell blessing, with queued spells shown on their owners.">
+          <video class="loop-video" width="854" height="534" muted loop playsinline preload="metadata" poster="assets/videos/formation-placement-poster.jpg" aria-hidden="true" focusable="false">
             <source src="assets/videos/formation-placement-loop.mp4" type="video/mp4">
           </video>
-          <figcaption class="trailer__caption">Drag your cats across the shop grid: cell blessings light the cells they cover, spells wait queued on their owners, and formation buffs only count while the cats stand in range.</figcaption>
+          <figcaption class="trailer__caption">Drag your cats — and the Milk Tavern — across the shop grid: Moonpath lights a whole column, fish spells wait queued on their owners, and formation buffs only count while the cats stand in range.</figcaption>
         </figure>
 
         <div class="features__row features__row--featured">
@@ -293,10 +293,10 @@
               <li><strong>Fighters:</strong> They grow strong. Then they lose their empathy.</li>
             </ul>
             <figure class="story__clip">
-              <video class="loop-video" width="640" height="400" muted loop playsinline preload="metadata" poster="assets/videos/story-duel-poster.jpg" role="img"
-                aria-label="Looping gameplay clip: two cats meet on a stone island and clash, sparks flying.">
+              <video class="loop-video" width="640" height="400" muted loop playsinline preload="metadata" poster="assets/videos/story-duel-poster.jpg" aria-hidden="true" focusable="false">
                 <source src="assets/videos/story-duel-loop.mp4" type="video/mp4">
               </video>
+              <figcaption class="sr-only">Looping gameplay clip: two cats meet on a stone island and clash, sparks flying.</figcaption>
             </figure>
           </div>
         </div>
@@ -313,10 +313,10 @@
         <div class="narrative-grid">
           <div class="narrative__shot animate-on-scroll" data-anim="slide-left">
             <figure class="narrative__fig">
-              <video class="loop-video" width="854" height="534" muted loop playsinline preload="metadata" poster="assets/videos/narrative-walk-poster.jpg" role="img"
-                aria-label="Looping gameplay clip: the Village Elder and a fighter cat stand on the forest route map, ready for the next node.">
+              <video class="loop-video" width="854" height="534" muted loop playsinline preload="metadata" poster="assets/videos/narrative-walk-poster.jpg" aria-hidden="true" focusable="false">
                 <source src="assets/videos/narrative-walk-loop.mp4" type="video/mp4">
               </video>
+              <p class="sr-only">Looping gameplay clip: the Village Elder and a fighter cat stand on the forest route map, ready for the next node.</p>
               <aside class="quest-card">
                 <h3 class="display">A Safe Passage</h3>
                 <p>&ldquo;Could you escort me to the marked field? I can fight, but I am no match for the dangers ahead alone.&rdquo;</p>
