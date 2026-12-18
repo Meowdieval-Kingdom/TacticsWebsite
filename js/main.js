@@ -40,6 +40,38 @@
   const ejectedCats = new Set();
   const lastCatPositions = new Map();
 
+  /* Cat box sizes and the footer height are layout reads; cache them
+     (invalidated on resize) instead of forcing layout on every scroll
+     frame. The flying-cat images themselves load after window load in
+     idle time (data-src in the markup): decorative sprites must never
+     compete with the hero, fonts or CSS for first paint. */
+  const catSizeCache = new Map();
+  let cachedFooterH = null;
+  window.addEventListener(
+    'resize',
+    () => {
+      catSizeCache.clear();
+      cachedFooterH = null;
+    },
+    { passive: true }
+  );
+
+  function loadDeferredFlyCats() {
+    [...flyCats, ...flyCatsFront].forEach((cat) => {
+      if (cat.dataset.src) {
+        cat.src = cat.dataset.src;
+        delete cat.dataset.src;
+      }
+    });
+  }
+  window.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadDeferredFlyCats, { timeout: 2000 });
+    } else {
+      loadDeferredFlyCats();
+    }
+  });
+
   function flickVector(cx, cy, clickX, clickY, fallbackDir) {
     let vx = cx - clickX;
     let vy = cy - clickY;
@@ -109,8 +141,12 @@
     const dir = parseFloat(cat.dataset.dir) || 1;
     const rot0 = parseFloat(cat.dataset.rot) || 0;
     const mode = cat.dataset.mode || 'fly';
-    const w = cat.offsetWidth || 120;
-    const h = cat.offsetHeight || 120;
+    let size = catSizeCache.get(cat);
+    if (!size) {
+      size = { w: cat.offsetWidth || 120, h: cat.offsetHeight || 120 };
+      catSizeCache.set(cat, size);
+    }
+    const { w, h } = size;
 
     const total = scrollY + offset;
     const cycleIndex = Math.floor(total / cycle);
@@ -143,8 +179,11 @@
       const xFrac = parseFloat(cat.dataset.x) || 0.09;
       const maxScroll = Math.max(document.documentElement.scrollHeight - vh, 1);
       const tAll = Math.min(Math.max(scrollY / maxScroll, 0), 1);
-      const footer = document.querySelector('.site-footer');
-      const footerH = footer ? footer.offsetHeight : 72;
+      if (cachedFooterH === null) {
+        const footer = document.querySelector('.site-footer');
+        cachedFooterH = footer ? footer.offsetHeight : 72;
+      }
+      const footerH = cachedFooterH;
       const startY = -h - 40;
       const endY = vh - footerH - h + 6;
       const p = tAll * tAll * (3 - 2 * tAll);
@@ -597,6 +636,28 @@
     } else {
       scrollAnimElements.forEach((element) => element.classList.add('is-in-view'));
     }
+  }
+
+  /* Loop-clip posters (and metadata) load only when a clip approaches
+     the viewport, not at parse time: posters are deferred via
+     data-poster and applied here within an 800px prefetch margin, so
+     the first frame is ready by the time the play observer fires. */
+  const prefetchVideos = Array.from(document.querySelectorAll('video[data-poster]'));
+
+  if (prefetchVideos.length && 'IntersectionObserver' in window) {
+    const prefetchObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const video = entry.target;
+          video.poster = video.dataset.poster;
+          if (video.classList.contains('loop-video')) video.preload = 'metadata';
+          prefetchObserver.unobserve(video);
+        });
+      },
+      { rootMargin: '800px 0px' }
+    );
+    prefetchVideos.forEach((video) => prefetchObserver.observe(video));
   }
 
   /* Looping clips: play (muted, looping) only while visible, and never

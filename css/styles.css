@@ -283,6 +283,15 @@ ul {
   outline: none;
 }
 
+/* Off-screen sections skip rendering (and their background-image
+   fetches) until approached; the remembered intrinsic size keeps the
+   scrollbar stable after each section's first render. */
+.section--paper,
+.section--pattern {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
 .site-header :focus-visible {
   outline-color: var(--navy-700);
 }
