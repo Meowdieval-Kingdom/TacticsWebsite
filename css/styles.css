@@ -19,13 +19,9 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Nunito Sans";
-  src: url("../assets/fonts/nunito-sans-italic-latin.woff2") format("woff2");
-  font-weight: 400 900;
-  font-style: italic;
-  font-display: swap;
-}
+/* No italic face is shipped: the few <em> labels use the browser's
+   synthesized oblique, keeping the italic font file (and its request
+   at the end of the critical chain) out of the initial load. */
 
 :root {
   --navy-950: #121937;

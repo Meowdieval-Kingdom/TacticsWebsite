@@ -323,6 +323,10 @@
 
   function scheduleHeroCat(delay) {
     window.clearTimeout(heroCatTimer);
+    /* Preload only the next cat, during the gap before its launch,
+       instead of the whole roster up front competing with first paint. */
+    const next = new Image();
+    next.src = heroRoster[heroCatIndex % heroRoster.length];
     heroCatTimer = window.setTimeout(launchHeroCat, delay);
   }
 
@@ -459,10 +463,6 @@
   }
 
   if (heroCat && !reduceMotion.matches) {
-    heroRoster.forEach((src) => {
-      const pre = new Image();
-      pre.src = src;
-    });
     scheduleHeroCat(1200);
   }
 
@@ -634,7 +634,7 @@
 
   const shots = {
     battle: {
-      src: 'assets/images/screenshot-battle-v3.jpg',
+      src: 'assets/images/screenshot-battle-v3.webp',
       width: 1280,
       height: 800,
       alt: 'A ranked battle in Meowdieval Tactics: cat units with shields and health bars fight on a stone island surrounded by water and pink blossom trees.',
@@ -721,6 +721,20 @@
     trigger.addEventListener('click', () => openLightbox(trigger.dataset.shot, trigger));
   });
 
+  /* Warm a screenshot on hover/focus intent instead of on window load,
+     so lightbox images are not downloaded by visitors who never open one. */
+  shotTriggers.forEach((trigger) => {
+    const warm = () => {
+      const shot = shots[trigger.dataset.shot];
+      if (shot) {
+        const preload = new Image();
+        preload.src = shot.src;
+      }
+    };
+    trigger.addEventListener('pointerenter', warm, { once: true });
+    trigger.addEventListener('focus', warm, { once: true });
+  });
+
   if (lightbox) {
     lightbox.querySelectorAll('[data-lightbox-close]').forEach((control) => {
       control.addEventListener('click', closeLightbox);
@@ -790,11 +804,4 @@
     }
   });
 
-  /* Warm the remaining screenshots once the page has settled. */
-  window.addEventListener('load', () => {
-    shotOrder.forEach((key) => {
-      const preload = new Image();
-      preload.src = shots[key].src;
-    });
-  });
 })();
