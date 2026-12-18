@@ -680,6 +680,25 @@
     loopClips.forEach((clip) => clipObserver.observe(clip));
   }
 
+  /* Trailer facade: the static poster link only swaps in the YouTube
+     iframe on click, so no YouTube code or cookies load with the page.
+     Without JavaScript the link opens the trailer on YouTube directly. */
+  const trailerFacade = document.querySelector('.trailer__facade');
+
+  if (trailerFacade) {
+    trailerFacade.addEventListener('click', (event) => {
+      event.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.className = 'trailer__frame';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${trailerFacade.dataset.videoId}?autoplay=1&rel=0`;
+      iframe.title = 'Meowdieval Tactics trailer';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+      iframe.allowFullscreen = true;
+      trailerFacade.replaceWith(iframe);
+      iframe.focus();
+    });
+  }
+
   /* ------------------------------------------------------------------------
      Screenshot lightbox
      ------------------------------------------------------------------------ */

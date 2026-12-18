@@ -7,7 +7,7 @@
   <meta name="description" content="Meowdieval Tactics is a tactical auto-battler about tiny cats, big plans and a kingdom turned upside down by a fallen red star. Coming to Steam Early Access in Q3 2027.">
   <meta name="theme-color" content="#253267">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://www.itsnothing.de; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Meowdieval Tactics">
@@ -25,7 +25,7 @@
   <link rel="preload" as="image" imagesrcset="assets/images/hero-splash-768.webp 768w, assets/images/hero-splash-1280.webp 1280w, assets/images/hero-splash.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/pirata-one-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=27">
+  <link rel="stylesheet" href="css/styles.css?v=28">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,25 +33,25 @@
 
   <!-- Ragdoll cats thrown through the backdrop on scroll-driven flight paths -->
   <div class="fly-layer" aria-hidden="true">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/cat-fly.webp" width="360" height="420" alt="" data-cycle="2800" data-offset="0" data-dir="1" data-y="0.16" data-rot="-14" data-amp="150" data-drift="0.10" data-spin="1.5" data-bounce="3" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/wren-fly.webp" width="360" height="386" alt="" data-cycle="2400" data-offset="700" data-dir="-1" data-y="0.30" data-rot="10" data-amp="110" data-drift="0.14" data-spin="1" data-bounce="2" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/elder-fly.webp" width="360" height="355" alt="" data-cycle="3200" data-offset="1400" data-dir="1" data-y="0.44" data-rot="6" data-amp="170" data-drift="0.08" data-spin="0.5" data-bounce="4" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/jester-flip.webp" width="360" height="498" alt="" data-cycle="2200" data-offset="350" data-dir="-1" data-y="0.58" data-rot="-8" data-amp="90" data-drift="0.18" data-spin="2" data-bounce="3" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/cat-upside.webp" width="360" height="490" alt="" data-cycle="3000" data-offset="1050" data-dir="1" data-y="0.70" data-rot="16" data-amp="140" data-drift="0.12" data-spin="1.5" data-bounce="2" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/noble-jump.webp" width="360" height="514" alt="" data-cycle="2600" data-offset="1750" data-dir="-1" data-y="0.80" data-rot="-18" data-amp="100" data-drift="0.06" data-spin="1" data-bounce="4" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/cat-flop.webp" width="360" height="280" alt="" data-cycle="3400" data-offset="520" data-dir="1" data-y="0.24" data-rot="4" data-amp="120" data-drift="0.16" data-spin="0.5" data-bounce="3" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/wren-throw.webp" width="360" height="507" alt="" data-cycle="2300" data-offset="1250" data-dir="-1" data-y="0.88" data-rot="12" data-amp="160" data-drift="0.10" data-spin="1.5" data-bounce="2" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/elder-barrel-roll.webp" width="360" height="501" alt="" data-cycle="2600" data-offset="500" data-dir="1" data-y="0.38" data-rot="-10" data-amp="130" data-drift="0.12" data-spin="1" data-bounce="3" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/noble-wheel.webp" width="360" height="360" alt="" data-cycle="3000" data-offset="1500" data-dir="-1" data-y="0.52" data-rot="8" data-amp="160" data-drift="0.08" data-spin="1.5" data-bounce="2" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/peasant-sword.webp" width="360" height="161" alt="" data-cycle="2400" data-offset="1900" data-dir="1" data-y="0.66" data-rot="-6" data-amp="100" data-drift="0.14" data-spin="0.5" data-bounce="4" loading="lazy" decoding="async" fetchpriority="low">
-    <img class="fly-cat fly-cat--drop" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/cat-barrel-clean.webp" width="369" height="640" alt="" data-mode="drop" data-x="0.09" data-rot="-4" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/cat-fly.webp" width="360" height="420" alt="" data-cycle="2800" data-offset="0" data-dir="1" data-y="0.16" data-rot="-14" data-amp="150" data-drift="0.10" data-spin="1.5" data-bounce="3" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/wren-fly.webp" width="360" height="386" alt="" data-cycle="2400" data-offset="700" data-dir="-1" data-y="0.30" data-rot="10" data-amp="110" data-drift="0.14" data-spin="1" data-bounce="2" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/elder-fly.webp" width="360" height="355" alt="" data-cycle="3200" data-offset="1400" data-dir="1" data-y="0.44" data-rot="6" data-amp="170" data-drift="0.08" data-spin="0.5" data-bounce="4" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/jester-flip.webp" width="360" height="498" alt="" data-cycle="2200" data-offset="350" data-dir="-1" data-y="0.58" data-rot="-8" data-amp="90" data-drift="0.18" data-spin="2" data-bounce="3" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/cat-upside.webp" width="360" height="490" alt="" data-cycle="3000" data-offset="1050" data-dir="1" data-y="0.70" data-rot="16" data-amp="140" data-drift="0.12" data-spin="1.5" data-bounce="2" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/noble-jump.webp" width="360" height="514" alt="" data-cycle="2600" data-offset="1750" data-dir="-1" data-y="0.80" data-rot="-18" data-amp="100" data-drift="0.06" data-spin="1" data-bounce="4" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/cat-flop.webp" width="360" height="280" alt="" data-cycle="3400" data-offset="520" data-dir="1" data-y="0.24" data-rot="4" data-amp="120" data-drift="0.16" data-spin="0.5" data-bounce="3" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/wren-throw.webp" width="360" height="507" alt="" data-cycle="2300" data-offset="1250" data-dir="-1" data-y="0.88" data-rot="12" data-amp="160" data-drift="0.10" data-spin="1.5" data-bounce="2" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/elder-barrel-roll.webp" width="360" height="501" alt="" data-cycle="2600" data-offset="500" data-dir="1" data-y="0.38" data-rot="-10" data-amp="130" data-drift="0.12" data-spin="1" data-bounce="3" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/noble-wheel.webp" width="360" height="360" alt="" data-cycle="3000" data-offset="1500" data-dir="-1" data-y="0.52" data-rot="8" data-amp="160" data-drift="0.08" data-spin="1.5" data-bounce="2" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/peasant-sword.webp" width="360" height="161" alt="" data-cycle="2400" data-offset="1900" data-dir="1" data-y="0.66" data-rot="-6" data-amp="100" data-drift="0.14" data-spin="0.5" data-bounce="4" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat fly-cat--drop" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/cat-barrel-clean.webp" width="369" height="640" alt="" data-mode="drop" data-x="0.09" data-rot="-4" loading="lazy" decoding="async" fetchpriority="low">
   </div>
 
   <!-- Front layer: one cat travels up the right paper edge in FRONT of
        the content (over sheet edges and images), plus timed flyovers
        across the hero while still at the top of the page -->
   <div class="fly-layer fly-layer--front" aria-hidden="true">
-    <img class="fly-cat-front" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/images/ragdoll/wren-sit.webp" width="360" height="460" alt="" data-mode="edge" data-cycle="3400" data-offset="1700" data-dir="-1" data-x="0.93" data-rot="10" loading="lazy" decoding="async" fetchpriority="low">
+    <img class="fly-cat-front" src="assets/images/transparent.gif" data-src="assets/images/ragdoll/wren-sit.webp" width="360" height="460" alt="" data-mode="edge" data-cycle="3400" data-offset="1700" data-dir="-1" data-x="0.93" data-rot="10" loading="lazy" decoding="async" fetchpriority="low">
     <img class="hero-cat" src="assets/images/ragdoll/cat-crate.webp" width="320" height="490" alt="" aria-hidden="true" draggable="false">
   </div>
 
@@ -179,13 +179,13 @@
         <div class="gameplay-grid">
           <div class="trailer animate-on-scroll" data-anim="slide-left">
             <div class="trailer__wrapper">
-              <video class="trailer__video" controls preload="none" poster="assets/images/screenshot-battle-v3.webp"
-                aria-label="Meowdieval Tactics trailer">
-                <source src="https://www.itsnothing.de/video/meowdieval/meowdieval-trailer.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-              </video>
+              <a class="trailer__facade" href="https://www.youtube.com/watch?v=yAGLYT6vBZg" target="_blank" rel="noopener" data-video-id="yAGLYT6vBZg" aria-label="Play the Meowdieval Tactics trailer on YouTube">
+                <img src="assets/images/screenshot-battle-v3.webp" width="1280" height="800" loading="lazy" alt="">
+                <span class="trailer__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
             </div>
-            <p class="trailer__caption">Trailer placeholder. Final trailer coming soon</p>
+            <p class="trailer__caption">Early trailer draft — final trailer coming soon</p>
           </div>
 
           <dl class="facts">
@@ -676,6 +676,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=28" defer></script>
+  <script src="js/main.js?v=29" defer></script>
 </body>
 </html>
