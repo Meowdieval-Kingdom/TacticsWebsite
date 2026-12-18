@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meowdieval Tactics: A whimsical medieval cat auto-battler</title>
+  <meta name="description" content="Meowdieval Tactics is a tactical auto-battler about tiny cats, big plans and a kingdom turned upside down by a fallen red star. Coming to Steam Early Access in Q3 2027.">
+  <meta name="theme-color" content="#253267">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://www.itsnothing.de; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Meowdieval Tactics">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Meowdieval Tactics: A whimsical medieval cat auto-battler">
+  <meta property="og:description" content="Draft a tiny cat army, place it on the board, and watch your plan win or fall apart in real time. Steam Early Access, Q3 2027.">
+  <meta property="og:url" content="https://www.katzenbande.com/">
+  <meta property="og:image" content="https://www.katzenbande.com/assets/images/og-image.jpg">
+  <link rel="canonical" href="https://www.katzenbande.com/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preload" as="image" href="assets/images/hero-splash.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/pirata-one-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito-sans-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=24">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8.5 6L21 7"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></symbol></svg>
+
+  <!-- Ragdoll cats thrown through the backdrop on scroll-driven flight paths -->
+  <div class="fly-layer" aria-hidden="true">
+    <img class="fly-cat" src="assets/images/ragdoll/cat-fly.webp" width="617" height="720" alt="" data-cycle="2800" data-offset="0" data-dir="1" data-y="0.16" data-rot="-14" data-amp="150" data-drift="0.10" data-spin="1.5" data-bounce="3">
+    <img class="fly-cat" src="assets/images/ragdoll/wren-fly.webp" width="672" height="720" alt="" data-cycle="2400" data-offset="700" data-dir="-1" data-y="0.30" data-rot="10" data-amp="110" data-drift="0.14" data-spin="1" data-bounce="2">
+    <img class="fly-cat" src="assets/images/ragdoll/elder-fly.webp" width="720" height="710" alt="" data-cycle="3200" data-offset="1400" data-dir="1" data-y="0.44" data-rot="6" data-amp="170" data-drift="0.08" data-spin="0.5" data-bounce="4">
+    <img class="fly-cat" src="assets/images/ragdoll/jester-flip.webp" width="463" height="640" alt="" data-cycle="2200" data-offset="350" data-dir="-1" data-y="0.58" data-rot="-8" data-amp="90" data-drift="0.18" data-spin="2" data-bounce="3">
+    <img class="fly-cat" src="assets/images/ragdoll/cat-upside.webp" width="529" height="720" alt="" data-cycle="3000" data-offset="1050" data-dir="1" data-y="0.70" data-rot="16" data-amp="140" data-drift="0.12" data-spin="1.5" data-bounce="2">
+    <img class="fly-cat" src="assets/images/ragdoll/noble-jump.webp" width="504" height="720" alt="" data-cycle="2600" data-offset="1750" data-dir="-1" data-y="0.80" data-rot="-18" data-amp="100" data-drift="0.06" data-spin="1" data-bounce="4">
+    <img class="fly-cat" src="assets/images/ragdoll/cat-flop.webp" width="720" height="561" alt="" data-cycle="3400" data-offset="520" data-dir="1" data-y="0.24" data-rot="4" data-amp="120" data-drift="0.16" data-spin="0.5" data-bounce="3">
+    <img class="fly-cat" src="assets/images/ragdoll/wren-throw.webp" width="511" height="720" alt="" data-cycle="2300" data-offset="1250" data-dir="-1" data-y="0.88" data-rot="12" data-amp="160" data-drift="0.10" data-spin="1.5" data-bounce="2">
+    <img class="fly-cat" src="assets/images/ragdoll/elder-barrel-roll.webp" width="460" height="640" alt="" data-cycle="2600" data-offset="500" data-dir="1" data-y="0.38" data-rot="-10" data-amp="130" data-drift="0.12" data-spin="1" data-bounce="3">
+    <img class="fly-cat" src="assets/images/ragdoll/noble-wheel.webp" width="640" height="640" alt="" data-cycle="3000" data-offset="1500" data-dir="-1" data-y="0.52" data-rot="8" data-amp="160" data-drift="0.08" data-spin="1.5" data-bounce="2">
+    <img class="fly-cat" src="assets/images/ragdoll/peasant-sword.webp" width="640" height="286" alt="" data-cycle="2400" data-offset="1900" data-dir="1" data-y="0.66" data-rot="-6" data-amp="100" data-drift="0.14" data-spin="0.5" data-bounce="4">
+    <img class="fly-cat fly-cat--drop" src="assets/images/ragdoll/cat-barrel-clean.webp" width="369" height="640" alt="" data-mode="drop" data-x="0.09" data-rot="-4">
+  </div>
+
+  <!-- Front layer: one cat travels up the right paper edge in FRONT of
+       the content (over sheet edges and images), plus timed flyovers
+       across the hero while still at the top of the page -->
+  <div class="fly-layer fly-layer--front" aria-hidden="true">
+    <img class="fly-cat-front" src="assets/images/ragdoll/wren-sit.webp" width="501" height="640" alt="" data-mode="edge" data-cycle="3400" data-offset="1700" data-dir="-1" data-x="0.93" data-rot="10">
+    <img class="hero-cat" src="assets/images/ragdoll/cat-crate.webp" width="366" height="560" alt="" aria-hidden="true" draggable="false">
+  </div>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav__brand" href="#top">Meowdieval Tactics</a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav__toggle-box" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__links">
+          <li><a href="#loop">How it plays</a></li>
+          <li><a href="#gameplay">Gameplay</a></li>
+          <li><a href="#features">Why it's special</a></li>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#citizens">Citizens</a></li>
+          <li><a href="#factions">Factions</a></li>
+          <li><a href="#modes">Modes</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+        <a class="btn btn--gold btn--small nav__cta" href="https://discord.gg/Bfsx9sTDfh" target="_blank" rel="noopener">
+          <svg class="social-icon" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>
+          Join the Discord
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <img class="hero__art" src="assets/images/hero-splash.webp" width="1920" height="1080" fetchpriority="high" draggable="false"
+        alt="Key art: a cat knight in a purple cape and an old wizard cat flank the Meowdieval Tactics crest, with a windmill and a floating island behind them.">
+      <h1 class="sr-only">Meowdieval Tactics: a whimsical medieval cat auto-battler</h1>
+    </section>
+
+    <!-- Hook -->
+    <section class="hook" id="hook" aria-labelledby="hook-title">
+      <div class="container hook__inner">
+        <h2 class="hook__title display" id="hook-title" data-reveal>You plan the battle. Then it's paws off!</h2>
+        <div class="hook__body" data-reveal>
+          <p>Draft a small army of squishy medieval cats and place it on the board. Then watch your plan win or fall over in real time.</p>
+          <div class="btn-row">
+            <a class="btn btn--gold" href="https://discord.gg/Bfsx9sTDfh" target="_blank" rel="noopener">
+              <svg class="social-icon" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>
+              Join the Discord
+              <svg class="icon icon--arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a class="btn btn--ghost" href="mailto:katzenbande.games@gmail.com"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg> Email the team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Gameplay Loop -->
+    <section class="section section--paper" id="loop" aria-labelledby="loop-title">
+      <div class="paper animate-on-scroll" data-anim="slide-up">
+        <h2 class="display display--paper section-title" id="loop-title">Core gameplay loop</h2>
+        <p class="loop__tagline">Plan, watch, adjust, repeat.</p>
+        <div class="loop-grid">
+          <article class="loop-step animate-on-scroll" data-anim="fade-scale">
+            <div class="loop-panel">
+              <div class="loop-panel__media loop-panel__media--art">
+                <img src="assets/images/loop-step-1.webp" width="225" height="241" loading="lazy" alt="The shopkeeper cat">
+              </div>
+              <div class="loop-panel__body">
+                <h3 class="display"><span class="loop-panel__num">1.</span> Draft</h3>
+                <p>Spend sardines on cats, buildings and items.</p>
+              </div>
+            </div>
+            <span class="loop-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 12h16m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </article>
+          <article class="loop-step animate-on-scroll" data-anim="fade-scale">
+            <div class="loop-panel">
+              <div class="loop-panel__media">
+                <img src="assets/images/loop-step-2.webp" width="375" height="265" loading="lazy" alt="Cats placed around the Milk Tavern, buffing nearby cells.">
+              </div>
+              <div class="loop-panel__body">
+                <h3 class="display"><span class="loop-panel__num">2.</span> Place</h3>
+                <p>Cats buff the cells around them.</p>
+              </div>
+            </div>
+            <span class="loop-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 12h16m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </article>
+          <article class="loop-step animate-on-scroll" data-anim="fade-scale">
+            <div class="loop-panel">
+              <div class="loop-panel__media">
+                <img src="assets/images/loop-step-3.webp" width="375" height="265" loading="lazy" alt="Battle in progress: a protective ring shields a cat while enemies attack.">
+              </div>
+              <div class="loop-panel__body">
+                <h3 class="display"><span class="loop-panel__num">3.</span> Paws off</h3>
+                <p>The battle runs on its own in real time.</p>
+              </div>
+            </div>
+            <span class="loop-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 12h16m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </article>
+          <article class="loop-step animate-on-scroll" data-anim="fade-scale">
+            <div class="loop-panel">
+              <div class="loop-panel__media">
+                <img src="assets/images/loop-step-4.webp" width="375" height="265" loading="lazy" alt="The route map: connected nodes for battles, events and bosses.">
+              </div>
+              <div class="loop-panel__body">
+                <h3 class="display"><span class="loop-panel__num">4.</span> Choose</h3>
+                <p>Quest, battle or boss: pick the next stop on the map.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="loop__note">Small items combine into 15 stronger ones, and curses weaken your army but pay you for it.</p>
+      </div>
+    </section>
+
+    <!-- Gameplay -->
+    <section class="section section--paper" id="gameplay" aria-labelledby="gameplay-title">
+      <div class="paper animate-on-scroll" data-anim="slide-up">
+        <h2 class="display display--paper section-title" id="gameplay-title">From drafting table to battlefield</h2>
+        <div class="gameplay-grid">
+          <div class="trailer animate-on-scroll" data-anim="slide-left">
+            <div class="trailer__wrapper">
+              <video class="trailer__video" controls preload="none" poster="assets/images/screenshot-battle-v3.jpg"
+                aria-label="Meowdieval Tactics trailer">
+                <source src="https://www.itsnothing.de/video/meowdieval/meowdieval-trailer.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <p class="trailer__caption">Trailer placeholder. Final trailer coming soon</p>
+          </div>
+
+          <dl class="facts">
+            <div class="facts__row">
+              <dt>Genre</dt>
+              <dd>Tactical auto-battler</dd>
+            </div>
+            <div class="facts__row">
+              <dt>Platforms</dt>
+              <dd>Steam &amp; itch.io first, then mobile</dd>
+            </div>
+            <div class="facts__row">
+              <dt>Launch</dt>
+              <dd>Early Access, Q3 2027</dd>
+            </div>
+            <div class="facts__row">
+              <dt>Team</dt>
+              <dd>8 people in 5 countries</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Look & Feel / Ragdoll -->
+    <section class="section section--paper" id="lookfeel" aria-label="Look and feel">
+      <div class="paper animate-on-scroll" data-anim="slide-up">
+        <div class="lookfeel__shots">
+          <figure class="lookfeel__shot-main animate-on-scroll" data-anim="slide-left">
+            <img src="assets/images/screenshot-battle-v3.jpg" width="1280" height="800" loading="lazy"
+              alt="A ranked battle in build v0.3.0: cat units with shields and health bars fight on a stone island surrounded by water and pink blossom trees.">
+          </figure>
+          <img class="lookfeel__flyer" src="assets/images/ragdoll/peasant-jump.webp" width="447" height="640" loading="lazy" alt="" aria-hidden="true">
+          <img class="lookfeel__swarm" src="assets/images/ragdoll/swarm.webp" width="1100" height="486" loading="lazy" alt="" aria-hidden="true">
+          <p class="lookfeel__caption">In-game screenshot, build v0.3.0, December 2026</p>
+        </div>
+
+        <article class="lookfeel-card animate-on-scroll" data-anim="slide-up">
+          <h3 class="display">Every cat is a ragdoll</h3>
+          <ul class="ragdoll-list">
+            <li>
+              <strong>Squishy</strong>
+              <p>Soft bodies and floppy limbs, like real cats.</p>
+            </li>
+            <li>
+              <strong>Unplanned</strong>
+              <p>Every hit can end in a new pile of fur.</p>
+            </li>
+            <li>
+              <strong>Slapstick</strong>
+              <p>A lost battle should still make you laugh.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- What makes it special (Features) -->
+    <section class="section section--pattern features" id="features" aria-labelledby="features-title">
+      <div class="container animate-on-scroll" data-anim="feature-points">
+        <h2 class="display display--light section-title" id="features-title">What makes Meowdieval Tactics different</h2>
+
+        <div class="features__lead">
+          <h3 class="display display--gold">Formations, items and curses</h3>
+          <p>Anyone can place five cats. Placing them well takes practice: cats buff the cells around them, small items combine into 15 stronger ones, and curses weaken your army but pay you for it. Each run asks for a different plan.</p>
+        </div>
+
+        <figure class="features__clip animate-on-scroll" data-anim="slide-up">
+          <video class="loop-video" width="854" height="534" muted loop playsinline preload="metadata" poster="assets/videos/formation-placement-poster.jpg" role="img"
+            aria-label="Looping gameplay clip: cats are dragged around the shop grid, on and off the glowing cell of a wandering cell blessing, with queued spells shown on their owners.">
+            <source src="assets/videos/formation-placement-loop.mp4" type="video/mp4">
+          </video>
+          <figcaption class="trailer__caption">Drag your cats across the shop grid: cell blessings light the cells they cover, spells wait queued on their owners, and formation buffs only count while the cats stand in range.</figcaption>
+        </figure>
+
+        <div class="features__row features__row--featured">
+          <article class="feature">
+            <h3 class="display display--gold">Ranked without waiting</h3>
+            <p>Fight saved armies of players near your rating, on your own device. No lobby, no waiting. Nobody has to be online at the same time, even with a small player base.</p>
+          </article>
+          <article class="feature">
+            <h3 class="display display--gold">Splitscreen</h3>
+            <p>Two players on one screen, or a round robin with friends. Controllers welcome. Good for couches, streams and events.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section section--paper" id="story" aria-labelledby="story-title">
+      <div class="paper animate-on-scroll" data-anim="slide-up">
+        <h2 class="display display--paper section-title" id="story-title">The story: a red star falls</h2>
+        <div class="story-grid">
+          <figure class="story__art animate-on-scroll" data-anim="slide-left">
+            <img src="assets/images/bruna.webp" width="1038" height="1140" loading="lazy"
+              alt="Bruna, a cheerful orange cat lumberjack in a fur-trimmed hood, swings an oversized double-headed axe through a dark forest.">
+            <img class="story__frame" src="assets/images/frame-portrait.webp" width="540" height="540" alt="" aria-hidden="true">
+          </figure>
+
+          <div class="story__text animate-on-scroll" data-anim="slide-right">
+            <p class="story__opening">It shatters in the skies above the kingdom, raining down crystals that begin as a blessing and end as a curse:</p>
+            <ul class="blight-list">
+              <li><strong>Fields:</strong> Crops grow overnight. Then the soil rots.</li>
+              <li><strong>Mages:</strong> Spells get stronger. Then they misfire.</li>
+              <li><strong>Fighters:</strong> They grow strong. Then they lose their empathy.</li>
+            </ul>
+            <figure class="story__clip">
+              <video class="loop-video" width="640" height="400" muted loop playsinline preload="metadata" poster="assets/videos/story-duel-poster.jpg" role="img"
+                aria-label="Looping gameplay clip: two cats meet on a stone island and clash, sparks flying.">
+                <source src="assets/videos/story-duel-loop.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+        <img class="story__corner" src="assets/images/ragdoll/tiny-on-huge.webp" width="271" height="420" loading="lazy" alt="" aria-hidden="true">
+      </div>
+    </section>
+
+    <!-- Narrative gameplay -->
+    <section class="section section--paper" id="narrative" aria-labelledby="narrative-title">
+      <div class="paper animate-on-scroll" data-anim="slide-up">
+        <h2 class="display display--paper section-title" id="narrative-title">Narrative gameplay</h2>
+        <p class="narrative__lede">Every road has a story.</p>
+
+        <div class="narrative-grid">
+          <div class="narrative__shot animate-on-scroll" data-anim="slide-left">
+            <figure class="narrative__fig">
+              <video class="loop-video" width="854" height="534" muted loop playsinline preload="metadata" poster="assets/videos/narrative-walk-poster.jpg" role="img"
+                aria-label="Looping gameplay clip: the Village Elder and a fighter cat stand on the forest route map, ready for the next node.">
+                <source src="assets/videos/narrative-walk-loop.mp4" type="video/mp4">
+              </video>
+              <aside class="quest-card">
+                <h3 class="display">A Safe Passage</h3>
+                <p>&ldquo;Could you escort me to the marked field? I can fight, but I am no match for the dangers ahead alone.&rdquo;</p>
+                <p class="quest-card__meta"><strong>Reward: 12 Sardines</strong><span>A quest from the game</span></p>
+              </aside>
+            </figure>
+            <p class="narrative__caption">Adventure mode, build v0.3.0</p>
+          </div>
+
+          <div class="narrative__points animate-on-scroll" data-anim="slide-right">
+            <div class="narrative__point">
+              <h3 class="display display--blue">A new road every run</h3>
+              <p>Quests, battles and bosses on a fresh map.</p>
+            </div>
+            <div class="narrative__point">
+              <h3 class="display display--blue">Written quests</h3>
+              <p>Citizens ask for help. You accept or you decline.</p>
+            </div>
+            <div class="narrative__point">
+              <h3 class="display display--blue">Hand-crafted missions</h3>
+              <p>In the works for Early Access: the stories of our signature cats.</p>
+            </div>
+          </div>
+        </div>
+        <img class="narrative__market" src="assets/images/ragdoll/fish-market-cats.webp" width="700" height="496" loading="lazy" alt="" aria-hidden="true">
+      </div>
+    </section>
+
+    <!-- Citizens -->
+    <section class="section section--paper" id="citizens" aria-labelledby="citizens-title">
+      <div class="paper animate-on-scroll" data-anim="slide-up">
+        <h2 class="display display--paper section-title" id="citizens-title">Every unit is a citizen</h2>
+        <p class="citizens__lede">Each signature cat has a job, a quirk and a story.</p>
+
+        <div class="citizens-grid">
+          <article class="citizen-card animate-on-scroll" data-anim="fade-scale">
+            <div class="citizen-card__media citizen-card__media--art">
+              <img src="assets/images/citizen-elder.webp" width="471" height="531" loading="lazy" alt="Village Elder, an old wizard cat with a white beard, pointed hat and staff.">
+            </div>
+            <div class="citizen-card__body">
+              <h3 class="display display--blue">Village Elder</h3>
+              <p>He walks the Adventure map for you, hat, cane and only says the important things.</p>
+            </div>
+          </article>
+
+          <article class="citizen-card animate-on-scroll" data-anim="fade-scale">
+            <div class="citizen-card__media citizen-card__media--art">
+              <img src="assets/images/citizen-wren.webp" width="389" height="465" loading="lazy" alt="Wren the Hurler, a cat in goggles holding a tomato with a cat face.">
+            </div>
+            <div class="citizen-card__body">
+              <h3 class="display display--blue">Wren the Hurler</h3>
+              <p>Weapon of choice: the tomeowto, a tomato with a cat face.</p>
+            </div>
+          </article>
+
+          <article class="citizen-card animate-on-scroll" data-anim="fade-scale">
+            <div class="citizen-card__media">
+              <img src="assets/images/citizen-bruna.webp" width="555" height="358" loading="lazy" alt="Bruna the lumberjack swinging her axe in the forest.">
+            </div>
+            <div class="citizen-card__body">
+              <h3 class="display display--blue">Bruna, the lumberjack</h3>
+              <p>Good trees are brown, bad trees are grey. Since the star fell there are many grey ones, so she is very busy.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="citizens__also">Also in the village: Pip, the court jester, and Morwen, who can bring a fallen cat back once.</p>
+      </div>
+    </section>
+
+    <!-- Factions -->
+    <section class="section section--pattern factions" id="factions" aria-labelledby="factions-title">
+      <div class="container">
+        <h2 class="display display--light section-title animate-on-scroll" data-anim="slide-up" id="factions-title">Three playable factions</h2>
+
+        <div class="factions__layout">
+          <div class="factions__main animate-on-scroll" data-anim="strip-stagger">
+            <ul class="faction-list">
+              <li class="faction-strip">
+                <img class="faction-strip__fig" src="assets/images/fighter-common.webp" width="483" height="520" loading="lazy" alt="">
+                <div class="faction-strip__intro">
+                  <h3 class="display display--blue">Common Folk</h3>
+                  <p class="faction-strip__style">Swarm and sustain (<em>Beginner</em>)</p>
+                </div>
+                <p class="faction-strip__cats"><strong>Signature cats</strong> Village Elder, Wren the Hurler, Bruna, Purrciful the Bard</p>
+              </li>
+              <li class="faction-strip">
+                <img class="faction-strip__fig" src="assets/images/fighter-crown.webp" width="520" height="469" loading="lazy" alt="">
+                <div class="faction-strip__intro">
+                  <h3 class="display display--blue">Crown Guard</h3>
+                  <p class="faction-strip__style">Tank and buffer (<em>Beginner</em>)</p>
+                </div>
+                <p class="faction-strip__cats"><strong>Signature cats</strong> Crown Heir, Sir Aldric, Pip the Jester</p>
+              </li>
+              <li class="faction-strip">
+                <img class="faction-strip__fig" src="assets/images/fighter-arcane.webp" width="560" height="412" loading="lazy" alt="">
+                <div class="faction-strip__intro">
+                  <h3 class="display display--blue">Arcane Academy</h3>
+                  <p class="faction-strip__style">Area casters (<em>Intermediate</em>)</p>
+                </div>
+                <p class="faction-strip__cats"><strong>Signature cats</strong> Luna, Vermina, Morwen the Nekomancer</p>
+              </li>
+            </ul>
+
+            <p class="factions__later"><strong>We start with these three and polish them first.</strong> Planned later: Port Claws (flexible traders), Fortune Seekers (greedy late game), Gemstone Guardians (high risk, burst damage).</p>
+            <p class="factions__quote">“One peasant is a nuisance. Nine peasants are a revolution.”</p>
+          </div>
+
+          <div class="factions__cats animate-on-scroll" data-anim="cat-float" aria-hidden="true">
+            <img class="cat cat--wizard" src="assets/images/cat-wizard.webp" width="600" height="650" loading="lazy" alt="">
+            <img class="cat cat--pile" src="assets/images/ragdoll/pile-escape.webp" width="593" height="640" loading="lazy" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modes & platforms -->
+    <section class="section section--paper" id="modes" aria-labelledby="modes-title">
+      <div class="paper animate-on-scroll" data-anim="slide-up">
+        <h2 class="display display--paper section-title" id="modes-title">Four modes are already playable</h2>
+
+        <div class="modes__shots">
+          <figure class="shot animate-on-scroll" data-anim="slide-left">
+            <button class="shot__btn" type="button" data-shot="map" aria-label="View the Adventure route map screenshot larger">
+              <img src="assets/images/screenshot-map.webp" width="1576" height="876" loading="lazy"
+                alt="Adventure mode route map: a network of battle, shop, event and boss nodes winds through a green forest.">
+              <img class="shot__frame" src="assets/images/frame-map.webp" width="638" height="354" alt="" aria-hidden="true">
+              <span class="shot__hint" aria-hidden="true">View larger</span>
+            </button>
+            <figcaption>Adventure: a fresh route map every run</figcaption>
+          </figure>
+
+          <figure class="shot animate-on-scroll" data-anim="slide-right">
+            <button class="shot__btn" type="button" data-shot="camp" aria-label="View the camp menu screenshot larger">
+              <img src="assets/images/screenshot-camp.webp" width="975" height="542" loading="lazy"
+                alt="The camp menu: cats gather around a campfire and a market stall while the main menu lists Adventure, Ranked, Endless and Splitscreen.">
+              <img class="shot__frame" src="assets/images/frame-camp.webp" width="683" height="384" alt="" aria-hidden="true">
+              <span class="shot__hint" aria-hidden="true">View larger</span>
+            </button>
+            <figcaption>The camp menu, with all four modes</figcaption>
+          </figure>
+        </div>
+
+        <ul class="mode-list animate-on-scroll" data-anim="feature-points">
+          <li>
+            <h3 class="display display--blue">Adventure</h3>
+            <p>A new road every run: written quests from citizens, battles and bosses</p>
+          </li>
+          <li>
+            <h3 class="display display--blue">Ranked</h3>
+            <p>Saved armies of players near your rating. No lobby, no waiting</p>
+          </li>
+          <li>
+            <h3 class="display display--blue">Endless</h3>
+            <p>How many rounds can your best formation survive?</p>
+          </li>
+          <li>
+            <h3 class="display display--blue">Splitscreen</h3>
+            <p>Two players on one screen or round robin.</p>
+          </li>
+        </ul>
+
+        <div class="platforms animate-on-scroll" data-anim="slide-up">
+          <h3 class="display display--paper platforms__heading">Controls and platforms</h3>
+          <ul class="platforms__list">
+            <li class="platform">
+              <span class="platform__icon" aria-hidden="true">
+                <img src="assets/images/hexagon.webp" width="192" height="203" loading="lazy" alt="">
+                <img class="platform__glyph" src="assets/images/icon-keyboard.webp" width="256" height="256" loading="lazy" alt="">
+              </span>
+              <span class="platform__text">
+                <strong>Mouse &amp; keyboard</strong>
+                <span>In the build today</span>
+              </span>
+            </li>
+            <li class="platform">
+              <span class="platform__icon" aria-hidden="true">
+                <img src="assets/images/hexagon.webp" width="192" height="203" loading="lazy" alt="">
+                <img class="platform__glyph" src="assets/images/icon-controller.webp" width="256" height="256" loading="lazy" alt="">
+              </span>
+              <span class="platform__text">
+                <strong>Controller</strong>
+                <span>In the build today, split screen included</span>
+              </span>
+            </li>
+            <li class="platform">
+              <span class="platform__icon" aria-hidden="true">
+                <img src="assets/images/hexagon.webp" width="192" height="203" loading="lazy" alt="">
+                <img class="platform__glyph" src="assets/images/icon-mobile.webp" width="256" height="256" loading="lazy" alt="">
+              </span>
+              <span class="platform__text">
+                <strong>Mobile</strong>
+                <span>Planned, follows the Steam launch</span>
+              </span>
+            </li>
+          </ul>
+          <p class="platforms__note">First on Steam &amp; itch.io, later on Mobile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section section--paper" id="team" aria-labelledby="team-title">
+      <div class="paper animate-on-scroll" data-anim="slide-up">
+        <h2 class="display display--paper section-title" id="team-title">The Katzenbande</h2>
+        <p class="team__lede">Eight people in five countries. This is our third prototype with these cats, and the one that stuck.</p>
+
+        <ul class="team-grid animate-on-scroll" data-anim="feature-points">
+          <li class="member">
+            <img class="team-cat" src="assets/images/team-cat-fred.webp" width="130" height="128" loading="lazy" alt="">
+            <h3 class="display display--blue">Fred Newton Akdogan</h3>
+            <p class="member__role">Founder, developer</p>
+            <p class="member__country">Germany</p>
+            <p class="member__note">Automotive Unity and XR</p>
+          </li>
+          <li class="member">
+            <img class="team-cat" src="assets/images/team-cat-ekki.webp" width="117" height="175" loading="lazy" alt="">
+            <h3 class="display display--blue">Jan-Erik “Ekki” Bähr</h3>
+            <p class="member__role">Game design and code</p>
+            <p class="member__country">Germany</p>
+            <p class="member__note">Fairyfail on Steam, industrial VR and AR</p>
+          </li>
+          <li class="member">
+            <img class="team-cat" src="assets/images/team-cat-alice.webp" width="122" height="175" loading="lazy" alt="">
+            <h3 class="display display--blue">Thais “Alice” Takagui</h3>
+            <p class="member__role">Concept artist</p>
+            <p class="member__country">Brazil</p>
+            <p class="member__note">7+ yrs themed worlds &amp; set design</p>
+          </li>
+          <li class="member">
+            <img class="team-cat" src="assets/images/team-cat-max.webp" width="123" height="175" loading="lazy" alt="">
+            <h3 class="display display--blue">Maximilian Fortmühler</h3>
+            <p class="member__role">3D artist</p>
+            <p class="member__country">Germany</p>
+            <p class="member__note">Lecturer at the SAE Institute</p>
+          </li>
+          <li class="member">
+            <img class="team-cat" src="assets/images/team-cat-jamie.webp" width="124" height="175" loading="lazy" alt="">
+            <h3 class="display display--blue">Jamie Dean</h3>
+            <p class="member__role">3D animator, rigging</p>
+            <p class="member__country">USA</p>
+          </li>
+          <li class="member">
+            <img class="team-cat" src="assets/images/team-cat-lewis.webp" width="130" height="152" loading="lazy" alt="">
+            <h3 class="display display--blue">Lewis Sellari</h3>
+            <p class="member__role">VFX artist</p>
+            <p class="member__country">Taiwan</p>
+          </li>
+          <li class="member">
+            <img class="team-cat" src="assets/images/team-cat-nicholas.webp" width="122" height="175" loading="lazy" alt="">
+            <h3 class="display display--blue">Nicholas Singer</h3>
+            <p class="member__role">Sound and music</p>
+            <p class="member__country">UK</p>
+            <p class="member__note">2 Emmy, 3 G.A.N.G. award nominations</p>
+          </li>
+          <li class="member">
+            <img class="team-cat" src="assets/images/team-cat-miriam.webp" width="130" height="166" loading="lazy" alt="">
+            <h3 class="display display--blue">Miriam Reinhardt</h3>
+            <p class="member__role">UI/UX artist</p>
+            <p class="member__country">Germany</p>
+          </li>
+        </ul>
+
+        <p class="team__friends"><strong>Friends who sometimes lend a hand:</strong> Paula Torres (3D art) and Josh Mulanax (release manager, Mojang).</p>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="section section--pattern community" id="community" aria-labelledby="community-title">
+      <div class="container">
+        <div class="scroll-title animate-on-scroll" data-anim="slide-down">
+          <div class="scroll-inner">
+            <h2 class="scroll-title__text" id="community-title">Come play with our cats</h2>
+          </div>
+        </div>
+
+        <div class="community__grid">
+          <div class="community__pitch animate-on-scroll" data-anim="slide-up">
+            <p class="community__lede">The game is playable today. Come swap tactics, share your favourite cats and be there when Early Access begins.</p>
+            <div class="btn-row">
+              <a class="btn btn--gold" href="https://discord.gg/Bfsx9sTDfh" target="_blank" rel="noopener">
+                <svg class="social-icon" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>
+                Join the Discord
+                <svg class="icon icon--arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+            <p class="community__meta">Steam Early Access · Q3 2027</p>
+            <figure class="community__pile animate-on-scroll" data-anim="fade-scale" aria-hidden="true">
+              <img src="assets/images/ragdoll/heap-sleep.webp" width="700" height="557" loading="lazy" alt="">
+            </figure>
+          </div>
+
+          <div class="contact-panel animate-on-scroll" data-anim="slide-up">
+            <ul class="contact-list">
+              <li>
+                <span class="contact-list__label"><svg class="social-icon social-icon--label" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Email</span>
+                <a href="mailto:katzenbande.games@gmail.com">katzenbande.games@gmail.com</a>
+              </li>
+              <li>
+                <span class="contact-list__label"><svg class="social-icon social-icon--label" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>Discord</span>
+                <a href="https://discord.gg/Bfsx9sTDfh" target="_blank" rel="noopener">discord.gg/Bfsx9sTDfh<span class="sr-only"> (opens in a new tab)</span></a>
+              </li>
+              <li>
+                <span class="contact-list__label"><svg class="social-icon social-icon--label" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>Instagram</span>
+                <a href="https://www.instagram.com/katzenbande.games/" target="_blank" rel="noopener">@katzenbande.games<span class="sr-only"> (opens in a new tab)</span></a>
+              </li>
+              <li>
+                <span class="contact-list__label"><svg class="social-icon social-icon--label" aria-hidden="true" focusable="false"><use href="#i-tiktok"/></svg>TikTok</span>
+                <a href="https://www.tiktok.com/@katzenbande.games" target="_blank" rel="noopener">@katzenbande.games<span class="sr-only"> (opens in a new tab)</span></a>
+              </li>
+              <li>
+                <span class="contact-list__label"><svg class="social-icon social-icon--label" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>Website</span>
+                <a href="https://www.katzenbande.com/">www.katzenbande.com</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <img class="community__group" src="assets/images/ragdoll/funny-group.webp" width="760" height="457" loading="lazy" alt="" aria-hidden="true">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">Meowdieval Tactics <span>by Katzenbande</span></p>
+      <ul class="site-footer__links">
+        <li><a href="#top">Back to top</a></li>
+        <li><a href="mailto:katzenbande.games@gmail.com"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Email</a></li>
+        <li><a href="https://discord.gg/Bfsx9sTDfh" target="_blank" rel="noopener"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>Discord<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.instagram.com/katzenbande.games/" target="_blank" rel="noopener"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.tiktok.com/@katzenbande.games" target="_blank" rel="noopener"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="#i-tiktok"/></svg>TikTok<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.katzenbande.com/"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>www.katzenbande.com</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+      </ul>
+      <p class="site-footer__copy">© 2026 Katzenbande</p>
+    </div>
+  </footer>
+
+  <!-- Screenshot lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog">
+      <button class="lightbox__close" type="button" aria-label="Close screenshot viewer" data-lightbox-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" src="assets/images/screenshot-battle-v3.jpg" alt="" width="1280" height="800">
+        <figcaption class="lightbox__caption" id="lightbox-caption" aria-live="polite"></figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous screenshot">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next screenshot">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=25" defer></script>
+</body>
+</html>
